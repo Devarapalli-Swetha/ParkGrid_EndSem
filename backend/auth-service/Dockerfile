@@ -1,8 +1,35 @@
+
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+
+WORKDIR /app
+
+COPY pom.xml .
+
+COPY eureka-server/pom.xml eureka-server/pom.xml
+COPY eureka-server/src eureka-server/src
+
+COPY api-gateway/pom.xml api-gateway/pom.xml
+COPY api-gateway/src api-gateway/src
+
+COPY auth-service/pom.xml auth-service/pom.xml
+COPY auth-service/src auth-service/src
+
+COPY parking-service/pom.xml parking-service/pom.xml
+COPY parking-service/src parking-service/src
+
+COPY booking-service/pom.xml booking-service/pom.xml
+COPY booking-service/src booking-service/src
+
+COPY billing-service/pom.xml billing-service/pom.xml
+COPY billing-service/src billing-service/src
+
+RUN mvn -pl auth-service -am clean package spring-boot:repackage -DskipTests
+
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-COPY auth-service/target/auth-service-1.0.0.jar app.jar
+COPY --from=build /app/auth-service/target/*.jar app.jar
 
 EXPOSE 8081
 
