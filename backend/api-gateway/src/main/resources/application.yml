@@ -1,4 +1,5 @@
-﻿server:
+﻿
+server:
   port: 8080
 
 spring:
@@ -57,7 +58,9 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read-only
 
 JWT_SECRET: ${JWT_SECRET:change-this-secret-to-at-least-32-characters}
-

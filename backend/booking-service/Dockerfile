@@ -1,4 +1,4 @@
-FROM maven:3.9.9-eclipse-temurin-21 AS build
+﻿FROM maven:3.9.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
@@ -22,7 +22,7 @@ COPY booking-service/src booking-service/src
 COPY billing-service/pom.xml billing-service/pom.xml
 COPY billing-service/src billing-service/src
 
-RUN mvn clean package spring-boot:repackage -DskipTests
+RUN mvn -pl booking-service -am clean package spring-boot:repackage -DskipTests
 
 FROM eclipse-temurin:21-jre
 

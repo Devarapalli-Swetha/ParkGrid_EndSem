@@ -1,7 +1,39 @@
+
+# Environment variables and secrets
 .env
-node_modules/
-target/
-.vite/
-dist/
+.env.*
+!.env.example
+
+# Java build files
+**/target/
+*.class
+
+# Node modules and build files
+**/node_modules/
+**/dist/
+
+# IDE files - Eclipse
+**/.classpath
+**/.project
+**/.settings/
+**/.factorypath
+
+# IDE files - IntelliJ and VS Code
 .idea/
-*.iml
+.vscode/
+
+# Backup files
+*.bak
+*.bak2
+*.bak3
+
+# Temporary files
+parkgrid_frontend.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
