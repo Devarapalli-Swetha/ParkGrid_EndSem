@@ -1,4 +1,5 @@
-﻿server:
+﻿
+server:
   port: 8084
 
 spring:
@@ -6,7 +7,7 @@ spring:
     name: BILLING-SERVICE
 
   datasource:
-    url: jdbc:mysql://mysql:3306/parkgrid_billing?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:3306/parkgrid_billing?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: ${MYSQL_USER:root}
     password: ${MYSQL_PASSWORD}
 
@@ -20,7 +21,6 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: http://eureka-server:8761/eureka/
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-server:8761/eureka/}
     register-with-eureka: true
     fetch-registry: true
-
